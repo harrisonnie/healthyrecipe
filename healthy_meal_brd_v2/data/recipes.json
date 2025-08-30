@@ -1,0 +1,36 @@
+{
+  "kung pao chicken": {
+    "ingredients": {
+      "chicken breast": 180,
+      "peanuts": 20,
+      "bell pepper": 100,
+      "onion": 60,
+      "garlic": 10,
+      "olive oil": 20,
+      "soy sauce (low-sodium)": 15,
+      "sugar": 8,
+      "white rice (cooked)": 200
+    },
+    "steps": [
+      "Dice chicken and vegetables.",
+      "Stir-fry aromatics with oil, add chicken until cooked.",
+      "Add vegetables, peanuts, soy sauce, a bit of sugar. Toss quickly.",
+      "Serve over steamed rice."
+    ]
+  },
+  "beef fried rice": {
+    "ingredients": {
+      "extra-lean ground beef": 120,
+      "onion": 50,
+      "bell pepper": 60,
+      "olive oil": 20,
+      "white rice (cooked)": 300,
+      "soy sauce (low-sodium)": 10
+    },
+    "steps": [
+      "Brown beef in a pan; set aside.",
+      "Saut\u00e9 onion and pepper; add rice and soy sauce.",
+      "Stir in beef and toss until hot."
+    ]
+  }
+}

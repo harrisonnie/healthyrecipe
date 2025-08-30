@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healthy Meal (BRD v2)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Healthy Meal</h1>
+    <p class="subtitle">Type a dish name or select one from the list to generate a healthier version with full nutrition.</p>
+
+    <form method="post" action="/generate" class="card grid">
+      <div>
+        <label>Old menu name</label>
+        <input type="text" name="old_menu_name" placeholder="e.g., Kung Pao Chicken" required>
+      </div>
+      <div>
+        <label>Target Calories (kcal, optional)</label>
+        <input type="number" step="1" min="0" name="target_kcal" placeholder="e.g., 600">
+      </div>
+      <div>
+        <label>Target Carbs (g, optional)</label>
+        <input type="number" step="1" min="0" name="target_carbs" placeholder="e.g., 60">
+      </div>
+      <div>
+        <label>Target Fat (g, optional)</label>
+        <input type="number" step="1" min="0" name="target_fat" placeholder="e.g., 20">
+      </div>
+      <div>
+        <label>Servings (optional)</label>
+        <input type="number" step="1" min="1" name="servings" placeholder="e.g., 2">
+      </div>
+      <div>
+        <label>GI Preference (optional)</label>
+        <select name="gi_preference">
+          <option value="">No preference</option>
+          <option value="low">Low GI only</option>
+          <option value="medium">Low/Medium GI</option>
+          <option value="high">Allow all</option>
+        </select>
+      </div>
+      <div class="full">
+        <button type="submit">Generate Healthy Recipe</button>
+      </div>
+    </form>
+
+    <details class="card" style="margin-top:16px;">
+      <summary>Browse existing recipes</summary>
+      <div class="list">
+        {% for n in names %}
+          <form method="post" action="/generate" style="display:inline;">
+            <input type="hidden" name="old_menu_name" value="{{ n }}">
+            <button type="submit" class="linklike">{{ n.title() }}</button>
+          </form>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+</body>
+</html>

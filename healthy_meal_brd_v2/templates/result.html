@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healthy Recipe Result</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back">&larr; Back</a>
+    <h1>Healthy Recipe</h1>
+    <p class="subtitle">
+      Original: <strong>{{ old_menu_name }}</strong> | Source: <strong>{{ base_used }}</strong>
+      {% if gi_preference %}| GI Preference: {{ gi_preference|title }}{% endif %}
+      {% if target_kcal %}| Target: {{ '%.0f'|format(target_kcal|float) }} kcal{% endif %}
+      {% if target_carbs %}| Carbs: {{ '%.0f'|format(target_carbs|float) }} g{% endif %}
+      {% if target_fat %}| Fat: {{ '%.0f'|format(target_fat|float) }} g{% endif %}
+    </p>
+
+    <h2>Ingredients (healthified)</h2>
+    <table>
+      <thead>
+        <tr><th>Ingredient</th><th>Weight (g)</th><th>Kcal</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+      </thead>
+      <tbody>
+      {% for name, grams in healthy.items() %}
+        {% set n = per_item.get(name) %}
+        <tr>
+          <td>{{ name }}</td>
+          <td>{{ "%.0f"|format(grams) }}</td>
+          <td>{{ "%.0f"|format(n.kcal) }}</td>
+          <td>{{ "%.1f"|format(n.protein) }}</td>
+          <td>{{ "%.1f"|format(n.carbs) }}</td>
+          <td>{{ "%.1f"|format(n.fat) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>Total</th><th>-</th>
+          <th>{{ "%.0f"|format(total.kcal) }}</th>
+          <th>{{ "%.1f"|format(total.protein) }}</th>
+          <th>{{ "%.1f"|format(total.carbs) }}</th>
+          <th>{{ "%.1f"|format(total.fat) }}</th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <form method="post" action="/export_csv" style="margin-top:16px;">
+      <input type="hidden" name="filename" value="{{ (old_menu_name|lower|replace(' ','_')) }}.csv">
+      <input type="hidden" name="ingredients" value='{{ healthy | tojson }}'>
+      <input type="hidden" name="totals" value='{{ total | tojson }}'>
+      <button type="submit">Download CSV</button>
+    </form>
+
+    {% if steps %}
+      <h2>Cooking Steps</h2>
+      <ol>
+        {% for s in steps %}<li>{{ s }}</li>{% endfor %}
+      </ol>
+    {% endif %}
+
+    <h2>Alternatives (3 versions)</h2>
+    {% for alt in alternatives %}
+      <div class="card">
+        <h3>Alternative {{ alt.idx }}</h3>
+        <table>
+          <thead>
+            <tr><th>Ingredient</th><th>Weight (g)</th><th>Kcal</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+          </thead>
+          <tbody>
+            {% for name, grams in alt.ingredients.items() %}
+              {% set n = alt.per_item.get(name) %}
+              <tr>
+                <td>{{ name }}</td>
+                <td>{{ "%.0f"|format(grams) }}</td>
+                <td>{{ "%.0f"|format(n.kcal) }}</td>
+                <td>{{ "%.1f"|format(n.protein) }}</td>
+                <td>{{ "%.1f"|format(n.carbs) }}</td>
+                <td>{{ "%.1f"|format(n.fat) }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>Total</th><th>-</th>
+              <th>{{ "%.0f"|format(alt.total.kcal) }}</th>
+              <th>{{ "%.1f"|format(alt.total.protein) }}</th>
+              <th>{{ "%.1f"|format(alt.total.carbs) }}</th>
+              <th>{{ "%.1f"|format(alt.total.fat) }}</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
